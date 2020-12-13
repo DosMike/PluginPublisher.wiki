@@ -44,6 +44,6 @@ task notifyDiscordChannelWithBot(type: de.dosmike.sponge.pluginpublisher.gradle.
   configuration.channel = '697711913001287700'
   configuration.header = 'Header Line' //is optional
   configuration.description = 'This is published in channel 2'
-  finalizedBy(TerminateDiscord) // should be added to the last NotifyDiscordTask
+  finalizedBy(TerminateDiscord) // should be added to the last NotifyDiscordBotTask
 }
 ```
