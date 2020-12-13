@@ -34,7 +34,7 @@ task uploadToOre(type: de.dosmike.sponge.pluginpublisher.gradle.PublishToOreTask
   configuration.description = 'This is the release description for ore'
 }
 task notifyDiscordChannel(type: de.dosmike.sponge.pluginpublisher.gradle.NotifyDiscordTask) {
-  configuration.apiKey = System.getenv('webHookUrl')
+  configuration.webHook = System.getenv('webHookUrl')
   configuration.header = 'Header Line' //is optional
   configuration.description = 'This is published in channel 1'
 }
