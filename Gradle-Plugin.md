@@ -1,6 +1,26 @@
 # PluginPublisher As Gradle Plugin
 
-Add the following to your `build.gradle`
+### Get it through the [Gradle Plugin Repsoitory](https://plugins.gradle.org/plugin/com.github.dosmike.PluginPublisher)
+Using Plugin DSL
+```groovy
+plugins {
+  id "com.github.dosmike.PluginPublisher" version "1.1.0"
+}
+```
+Using legacy plugin application
+```groovy
+buildscript {
+  repositories {
+    maven { url "https://plugins.gradle.org/m2/" }
+  }
+  dependencies {
+    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.1.0"
+  }
+}
+apply plugin: "com.github.dosmike.PluginPublisher"
+```
+
+### Or from this repository though jitpack
 
 ```groovy
 buildscript {
@@ -8,13 +28,15 @@ buildscript {
     maven { url "https://jitpack.io" }
   }
   dependencies {
-    classpath 'com.github.dosmike:pluginpublisher:development-SNAPSHOT'
+    classpath 'com.github.dosmike:pluginpublisher:master-SNAPSHOT'
   }
 }
 apply plugin: de.dosmike.sponge.pluginpublisher.gradle.PluginPublisherPlugin
 ```
 
-There are four and a half tasks for you:
+### There are four and a half tasks for you:
+
+**Remeber that API Tokens and WebHook URL should be treated like passwords. So keep them out of your build script.**
 
 ```groovy
 task uploadToGitHub(type: de.dosmike.sponge.pluginpublisher.gradle.PublishToGitTask) {
