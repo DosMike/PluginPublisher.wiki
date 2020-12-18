@@ -4,7 +4,7 @@
 Using Plugin DSL
 ```groovy
 plugins {
-  id "com.github.dosmike.PluginPublisher" version "1.1.2"
+  id "com.github.dosmike.PluginPublisher" version "1.2.0"
 }
 ```
 Using legacy plugin application
@@ -14,7 +14,7 @@ buildscript {
     maven { url "https://plugins.gradle.org/m2/" }
   }
   dependencies {
-    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.1.2"
+    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.2.0"
   }
 }
 apply plugin: "com.github.dosmike.PluginPublisher"
@@ -40,32 +40,37 @@ apply plugin: de.dosmike.sponge.pluginpublisher.gradle.PluginPublisherPlugin
 
 ```groovy
 task uploadToGitHub(type: de.dosmike.sponge.pluginpublisher.gradle.PublishToGitTask) {
-  configuration.apiKey = System.getenv('token')
-  configuration.slug = 'Dev/Project'
-  configuration.commitish = 'master' //default
-  configuration.tag = project.version
-  configuration.tagFull = "Release Build ${project.version}"
-  configuration.assets = jar.outputs.files
-  configuration.description = 'This is the release description for github'
+  apiKey       = System.getenv('token')
+  gitSlug      = 'Dev/Project'
+  commitish    = 'master' //default
+  versionTag   = project.version
+  versionName  = "Release Build ${project.version}"
+  uploadAssets = jar.outputs.files
+  messageBody  = 'This is the release description for github'
 }
 task uploadToOre(type: de.dosmike.sponge.pluginpublisher.gradle.PublishToOreTask) {
-  configuration.apiKey = System.getenv('token')
-  configuration.project = pluginid
-  configuration.channel = 'Release' //default
-  configuration.asset = jar.outputs.files
-  configuration.description = 'This is the release description for ore'
+  apiKey      = System.getenv('token')
+  projectId   = pluginid
+  channel     = 'Release' //default
+  uploadAsset = jar.outputs.files
+  messageBody = 'This is the release description for ore'
+}
+task fetchOreProject(type: de.dosmike.sponge.pluginpublisher.gradle.FetchOreProjectTask) {
+  apiKey      = System.getenv('token')
+  projectId   = pluginid
+  projectData; //output
 }
 task notifyDiscordChannel(type: de.dosmike.sponge.pluginpublisher.gradle.NotifyDiscordTask) {
-  configuration.webHook = System.getenv('webHookUrl')
-  configuration.header = 'Header Line' //is optional
-  configuration.description = 'This is published in channel 1'
+  webHookUrl    = System.getenv('webHookUrl')
+  messageHeader = 'Header Line' //is optional
+  messageBody   = 'This is published in channel 1'
 }
 task notifyDiscordChannelWithBot(type: de.dosmike.sponge.pluginpublisher.gradle.NotifyDiscordBotTask) {
-  configuration.apiKey = System.getenv('token')
-  configuration.server = '697133248467173467'
-  configuration.channel = '697711913001287700'
-  configuration.header = 'Header Line' //is optional
-  configuration.description = 'This is published in channel 2'
+  apiKey = System.getenv('token')
+  guildId = '697133248467173467'
+  channelId = '697711913001287700'
+  messageHeader = 'Header Line' //is optional
+  messageBody = 'This is published in channel 2'
   finalizedBy(TerminateDiscordBot) // should be added to the last NotifyDiscordBotTask
 }
 ```
