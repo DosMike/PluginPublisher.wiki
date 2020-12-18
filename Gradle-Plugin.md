@@ -4,7 +4,7 @@
 Using Plugin DSL
 ```groovy
 plugins {
-  id "com.github.dosmike.PluginPublisher" version "1.1.1"
+  id "com.github.dosmike.PluginPublisher" version "1.1.2"
 }
 ```
 Using legacy plugin application
@@ -14,7 +14,7 @@ buildscript {
     maven { url "https://plugins.gradle.org/m2/" }
   }
   dependencies {
-    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.1.1"
+    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.1.2"
   }
 }
 apply plugin: "com.github.dosmike.PluginPublisher"
