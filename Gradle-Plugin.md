@@ -4,7 +4,7 @@
 Using Plugin DSL
 ```groovy
 plugins {
-  id "com.github.dosmike.PluginPublisher" version "1.2.0"
+  id "com.github.dosmike.PluginPublisher" version "1.2.1"
 }
 ```
 Using legacy plugin application
@@ -14,7 +14,7 @@ buildscript {
     maven { url "https://plugins.gradle.org/m2/" }
   }
   dependencies {
-    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.2.0"
+    classpath "gradle.plugin.com.github.dosmike:PluginPublisher:1.2.1"
   }
 }
 apply plugin: "com.github.dosmike.PluginPublisher"
@@ -74,3 +74,14 @@ task notifyDiscordChannelWithBot(type: de.dosmike.sponge.pluginpublisher.gradle.
   finalizedBy(TerminateDiscordBot) // should be added to the last NotifyDiscordBotTask
 }
 ```
+
+### I don't need no tasks, I want to call functions
+
+Alright, If you don't want to run something as task but invoke it directly, you can use one of the methods in  
+`de.dosmike.sponge.pluginpublisher.tasks.TaskFunctors`
+
+Upload tasks that accept files in their configuration require an additional closure, mapping whatever file representation
+into an Interable<java.io.File>. An easy and safe way is to use `(x)->project.files(x).files`
+
+In case you don't know how to pass the Configuration instance, [here's a refresher](http://groovy-lang.org/objectorientation.html#_named_parameters):  
+`new ConfigurationClass(property: value, property: value)`
