@@ -40,25 +40,25 @@ apply plugin: de.dosmike.sponge.pluginpublisher.gradle.PluginPublisherPlugin
 
 ```groovy
 task uploadToGitHub(type: de.dosmike.sponge.pluginpublisher.gradle.PublishToGitTask) {
-  apiKey       = System.getenv('token')
-  gitSlug      = 'Dev/Project'
-  commitish    = 'master' //default
-  versionTag   = project.version
-  versionName  = "Release Build ${project.version}"
-  uploadAssets = jar.outputs.files
-  messageBody  = 'This is the release description for github'
+  apiKey        = System.getenv('token')
+  gitSlug       = 'Dev/Project'
+  commitish     = 'master' //default
+  versionTag    = project.version
+  versionName   = "Release Build ${project.version}"
+  uploadAssets  = jar.outputs.files
+  messageBody   = 'This is the release description for github'
 }
 task uploadToOre(type: de.dosmike.sponge.pluginpublisher.gradle.PublishToOreTask) {
-  apiKey      = System.getenv('token')
-  projectId   = pluginid
-  channel     = 'Release' //default
-  uploadAsset = jar.outputs.files
-  messageBody = 'This is the release description for ore'
+  apiKey        = System.getenv('token')
+  projectId     = pluginid
+  channel       = 'Release' //default
+  uploadAsset   = jar.outputs.files
+  messageBody   = 'This is the release description for ore'
 }
 task fetchOreProject(type: de.dosmike.sponge.pluginpublisher.gradle.FetchOreProjectTask) {
-  apiKey      = System.getenv('token')
-  projectId   = pluginid
-  projectData; //output
+  apiKey        = System.getenv('token')
+  projectId     = pluginid
+  projectData;  //output
 }
 task notifyDiscordChannel(type: de.dosmike.sponge.pluginpublisher.gradle.NotifyDiscordTask) {
   webHookUrl    = System.getenv('webHookUrl')
@@ -66,11 +66,11 @@ task notifyDiscordChannel(type: de.dosmike.sponge.pluginpublisher.gradle.NotifyD
   messageBody   = 'This is published in channel 1'
 }
 task notifyDiscordChannelWithBot(type: de.dosmike.sponge.pluginpublisher.gradle.NotifyDiscordBotTask) {
-  apiKey = System.getenv('token')
-  guildId = '697133248467173467'
-  channelId = '697711913001287700'
+  apiKey        = System.getenv('token')
+  guildId       = '697133248467173467'
+  channelId     = '697711913001287700'
   messageHeader = 'Header Line' //is optional
-  messageBody = 'This is published in channel 2'
+  messageBody   = 'This is published in channel 2'
   finalizedBy(TerminateDiscordBot) // should be added to the last NotifyDiscordBotTask
 }
 ```
