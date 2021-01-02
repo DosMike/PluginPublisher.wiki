@@ -81,7 +81,7 @@ Alright, If you don't want to run something as task but invoke it directly, you 
 `de.dosmike.sponge.pluginpublisher.tasks.TaskFunctors`
 
 Upload tasks that accept files in their configuration require an additional closure, mapping whatever file representation
-into an Interable<java.io.File>. An easy and safe way is to use `(x)->project.files(x).files`
+into an Interable<java.io.File>. An easy and safe way is to use `{ -> project.files(it).files }`
 
 In case you don't know how to pass the Configuration instance, [here's a refresher](http://groovy-lang.org/objectorientation.html#_named_parameters):  
 `new ConfigurationClass(property: value, property: value)`
